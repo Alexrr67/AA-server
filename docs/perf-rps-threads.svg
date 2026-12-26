@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="RPS от числа рабочих потоков сервера (1000 соединений)">
+<rect width="960" height="540" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#0f172a}.tick{font-size:12px;fill:#475569}.axis-title{font-size:13px;fill:#334155}.legend{font-size:12px}.small{font-size:11px;fill:#64748b}</style>
+<text x="82" y="30" font-size="20" font-weight="700">RPS от числа рабочих потоков сервера (1000 соединений)</text>
+<line x1="82" y1="55" x2="104" y2="55" stroke="#2563eb" stroke-width="3"/>
+<circle cx="93" cy="55" r="4" fill="#2563eb"/>
+<text class="legend" x="111" y="59">A health</text>
+<line x1="254" y1="55" x2="276" y2="55" stroke="#16a34a" stroke-width="3"/>
+<circle cx="265" cy="55" r="4" fill="#16a34a"/>
+<text class="legend" x="283" y="59">B read_heavy</text>
+<line x1="426" y1="55" x2="448" y2="55" stroke="#dc2626" stroke-width="3"/>
+<circle cx="437" cy="55" r="4" fill="#dc2626"/>
+<text class="legend" x="455" y="59">C write_heavy</text>
+<line x1="598" y1="55" x2="620" y2="55" stroke="#d97706" stroke-width="3"/>
+<circle cx="609" cy="55" r="4" fill="#d97706"/>
+<text class="legend" x="627" y="59">D hot_key</text>
+<line x1="770" y1="55" x2="792" y2="55" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="781" cy="55" r="4" fill="#7c3aed"/>
+<text class="legend" x="799" y="59">E mixed</text>
+<line x1="82" y1="476.0" x2="930" y2="476.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="476.04" text-anchor="end">0</text>
+<line x1="82" y1="399.2" x2="930" y2="399.2" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="399.24" text-anchor="end">40,000</text>
+<line x1="82" y1="322.4" x2="930" y2="322.4" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="322.44" text-anchor="end">80,000</text>
+<line x1="82" y1="245.6" x2="930" y2="245.6" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="245.64" text-anchor="end">120,000</text>
+<line x1="82" y1="168.8" x2="930" y2="168.8" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="168.84" text-anchor="end">160,000</text>
+<line x1="82" y1="92.0" x2="930" y2="92.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="tick" x="72" y="92.04" text-anchor="end">200,000</text>
+<line x1="82.0" y1="92" x2="82.0" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<text class="tick" x="82.0" y="498" text-anchor="middle">1</text>
+<line x1="364.7" y1="92" x2="364.7" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<text class="tick" x="364.7" y="498" text-anchor="middle">2</text>
+<line x1="647.3" y1="92" x2="647.3" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<text class="tick" x="647.3" y="498" text-anchor="middle">4</text>
+<line x1="930.0" y1="92" x2="930.0" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<text class="tick" x="930.0" y="498" text-anchor="middle">8</text>
+<line x1="82" y1="92" x2="82" y2="476" stroke="#64748b" stroke-width="1.2"/>
+<line x1="82" y1="476" x2="930" y2="476" stroke="#64748b" stroke-width="1.2"/>
+<text class="axis-title" x="506" y="522" text-anchor="middle">Потоков сервера</text>
+<text class="axis-title" transform="translate(22 284) rotate(-90)" text-anchor="middle">RPS</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" points="82.0,213.5 364.7,227.1 647.3,341.5 930.0,390.0"/>
+<circle cx="82.0" cy="213.5" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.7" cy="227.1" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="647.3" cy="341.5" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="930.0" cy="390.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linejoin="round" points="82.0,238.8 364.7,229.6 647.3,330.1 930.0,398.0"/>
+<circle cx="82.0" cy="238.8" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.7" cy="229.6" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="647.3" cy="330.1" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="930.0" cy="398.0" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" points="82.0,296.7 364.7,316.0 647.3,298.0 930.0,376.8"/>
+<circle cx="82.0" cy="296.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.7" cy="316.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="647.3" cy="298.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="930.0" cy="376.8" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.6" stroke-linejoin="round" points="82.0,276.0 364.7,281.5 647.3,361.7 930.0,400.3"/>
+<circle cx="82.0" cy="276.0" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.7" cy="281.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="647.3" cy="361.7" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="930.0" cy="400.3" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round" points="82.0,311.4 364.7,282.8 647.3,273.3 930.0,387.9"/>
+<circle cx="82.0" cy="311.4" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.7" cy="282.8" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="647.3" cy="273.3" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="930.0" cy="387.9" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text class="small" x="930" y="532" text-anchor="end">Источник: perf-results/mutex/summary.csv; wrk --latency, 2 потока wrk</text>
+</svg>
