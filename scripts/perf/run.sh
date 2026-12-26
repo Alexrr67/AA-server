@@ -154,7 +154,7 @@ for scenario in "${scenario_list[@]}"; do
       bash "${ROOT}/scripts/perf/seed.sh" "$BASE_URL" "$seed_count"
 
       set +e
-      wrk -t"$WRK_THREADS" -c"$connections" -d"$DURATION" -T"$WRK_TIMEOUT" \
+      wrk --latency -t"$WRK_THREADS" -c"$connections" -d"$DURATION" -T"$WRK_TIMEOUT" \
         -s "$script" "${BASE_URL}/" >"$raw_file" 2>&1
       wrk_status=$?
       set -e
