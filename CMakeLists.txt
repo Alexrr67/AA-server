@@ -57,4 +57,12 @@ if(BUILD_TESTING)
   add_executable(race_test tests/race_test.cpp)
   target_link_libraries(race_test PRIVATE http_core)
   target_compile_options(race_test PRIVATE -Wall -Wextra -Wpedantic)
+
+  # Поднимает сервер как дочерний процесс, отправляет пачку запросов в
+  # keep-alive-соединения, шлёт SIGTERM и проверяет, что все ответы дошли.
+  add_executable(graceful_test tests/graceful_test.cpp)
+  target_link_libraries(graceful_test PRIVATE http_core)
+  target_compile_options(graceful_test PRIVATE -Wall -Wextra -Wpedantic)
+  add_test(NAME graceful COMMAND graceful_test $<TARGET_FILE:server>)
+  set_tests_properties(graceful PROPERTIES TIMEOUT 120)
 endif()
