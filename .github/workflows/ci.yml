@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Release build, unit and race tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ cmake nlohmann-json3-dev libgtest-dev curl
+
+      - name: Configure Release
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build -j
+
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run 1000 x 100 race test
+        run: |
+          set -euo pipefail
+          ./build/server --port 8080 --threads 8 >/tmp/server-release.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill -TERM "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for _ in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null; then
+              break
+            fi
+            sleep 0.1
+          done
+          ./build/race_test 8080 1000 100
+          kill -TERM "$server_pid"
+          wait "$server_pid"
+          trap - EXIT
+          cat /tmp/server-release.log
+
+  sanitizers:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ASan + UBSan
+            build_dir: build-asan
+            cxx_flags: "-fsanitize=address,undefined -g"
+            diagnostics: "AddressSanitizer|LeakSanitizer|UndefinedBehaviorSanitizer|runtime error:"
+          - name: TSan
+            build_dir: build-tsan
+            cxx_flags: "-fsanitize=thread -g"
+            diagnostics: "ThreadSanitizer|data race"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ cmake nlohmann-json3-dev libgtest-dev curl
+
+      - name: Lower ASLR entropy for TSan
+        if: matrix.build_dir == 'build-tsan'
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+
+      - name: Configure ${{ matrix.name }}
+        run: cmake -B ${{ matrix.build_dir }} -DCMAKE_CXX_FLAGS="${{ matrix.cxx_flags }}"
+
+      - name: Build ${{ matrix.name }}
+        run: cmake --build ${{ matrix.build_dir }} -j
+
+      - name: Run unit tests under ${{ matrix.name }}
+        env:
+          ASAN_OPTIONS: detect_leaks=1:abort_on_error=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          TSAN_OPTIONS: halt_on_error=1:second_deadlock_stack=1
+        run: ctest --test-dir ${{ matrix.build_dir }} --output-on-failure
+
+      - name: Run race test under ${{ matrix.name }}
+        env:
+          ASAN_OPTIONS: detect_leaks=1:abort_on_error=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          TSAN_OPTIONS: halt_on_error=1:second_deadlock_stack=1
+          DIAGNOSTICS: ${{ matrix.diagnostics }}
+        run: |
+          set -euo pipefail
+          ./${{ matrix.build_dir }}/server --port 8080 --threads 4 >/tmp/server-sanitizer.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill -TERM "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for _ in $(seq 1 100); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null; then
+              break
+            fi
+            sleep 0.1
+          done
+          ./${{ matrix.build_dir }}/race_test 8080 200 25
+          kill -TERM "$server_pid"
+          wait "$server_pid"
+          trap - EXIT
+          cat /tmp/server-sanitizer.log
+          if grep -E "$DIAGNOSTICS" /tmp/server-sanitizer.log; then
+            echo "Sanitizer diagnostics detected"
+            exit 1
+          fi
