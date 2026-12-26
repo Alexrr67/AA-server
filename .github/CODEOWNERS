@@ -1,0 +1,15 @@
+# Автоматически предлагаем ревьюера по зоне ответственности.
+# Обязательность ревью включается в Settings -> Branches -> main protection.
+
+# Александр Антонов: сборка, CI/CD, пул потоков.
+/CMakeLists.txt @Alexrr67
+/.github/ @Alexrr67
+/src/pool/ @Alexrr67
+/config/ @Alexrr67
+/server/ @Alexrr67
+
+# Александр Трифонов: HTTP-парсер, хранилище, тесты.
+/http/ @SAIIIIEK
+/storage/ @SAIIIIEK
+/handlers/ @SAIIIIEK
+/tests/ @SAIIIIEK
